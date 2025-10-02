@@ -1,10 +1,10 @@
 const DATA = [
-  {id:1, title:"Talk to Me", year:2022, genre:"Ты думаешь ты умный?", rating:7.0, desc:"Группа молодых людей вызывает дух через загадочный предмет; игра нарастания ужаса и трагедии.", trailer:"https://www.youtube.com/embed/aLAKJu9aJys?si=VU27ym20320XXbcY"},
-  {id:2, title:"Smile", year:2022, genre:"Никита?", rating:6.8, desc:"После свидания с пугающим событием женщина замечает, что вокруг людей появляется зловещая улыбка, ведущая к катастрофе.", trailer:"https://www.youtube.com/embed/BcDK7lkzzsU?si=zkB5WAXNWEziK6BA"},
-  {id:3, title:"X", year:2022, genre:"Лера Ты не умная!", rating:6.7, desc:"Съёмочная группа приезжает в загородный дом пожилой пары; жанровая смесь слэшера и мета‑кино с острыми поворотами.", trailer:"https://www.youtube.com/embed/Awg3cWuHfoc?si=Inn7Pncnt3HtbgTW"},
-  {id:4, title:"Barbarian", year:2022, genre:"Лера Тупая!", rating:6.5, desc:"Женщина оказывается в арендуемом доме и сталкивается с серией всё более тревожных и сюрреалистичных открытий.", trailer:"https://www.youtube.com/embed/Dr89pmKrqkI?si=i3tExI-fIKnTP4jQ"},
-  {id:5, title:"Evil Dead Rise", year:2023, genre:"Монстры, Димоны димончики", rating:6.9, desc:"Древнее зло пробуждается в многоквартирном доме: плотный, агрессивный и визуально жестокий хоррор.", trailer:"https://www.youtube.com/embed/smTK_AeAPHs?si=LAxLEI5l0PlV-2S_"},
-  {id:6, title:"Infinity Pool", year:2023, genre:"Страница полное говно", rating:6.2, desc:"Путешествие в роскошный курорт превращается в эстетский и жестокий эксперимент над моралью и телом.", trailer:"https://www.youtube.com/embed/PVnIMvVEkrA?si=GsybuCGEorzNarc7"}
+  {id:1, title:"Talk to Me", year:2022, genre:"psychological thriller", rating:7.0, desc:"Группа молодых людей вызывает дух через загадочный предмет; игра нарастания ужаса и трагедии.", trailer:"https://www.youtube.com/embed/aLAKJu9aJys?si=VU27ym20320XXbcY"},
+  {id:2, title:"Smile", year:2022, genre:"Supernatural horror", rating:6.8, desc:"После свидания с пугающим событием женщина замечает, что вокруг людей появляется зловещая улыбка, ведущая к катастрофе.", trailer:"https://www.youtube.com/embed/BcDK7lkzzsU?si=zkB5WAXNWEziK6BA"},
+  {id:3, title:"X", year:2022, genre:"Slasher horror", rating:6.7, desc:"Съёмочная группа приезжает в загородный дом пожилой пары; жанровая смесь слэшера и мета‑кино с острыми поворотами.", trailer:"https://www.youtube.com/embed/Awg3cWuHfoc?si=Inn7Pncnt3HtbgTW"},
+  {id:4, title:"Barbarian", year:2022, genre:"thriller", rating:6.5, desc:"Женщина оказывается в арендуемом доме и сталкивается с серией всё более тревожных и сюрреалистичных открытий.", trailer:"https://www.youtube.com/embed/Dr89pmKrqkI?si=i3tExI-fIKnTP4jQ"},
+  {id:5, title:"Evil Dead Rise", year:2023, genre:"Supernatural horror", rating:6.9, desc:"Древнее зло пробуждается в многоквартирном доме: плотный, агрессивный и визуально жестокий хоррор.", trailer:"https://www.youtube.com/embed/smTK_AeAPHs?si=LAxLEI5l0PlV-2S_"},
+  {id:6, title:"Infinity Pool", year:2023, genre:"psychological horror", rating:6.2, desc:"Путешествие в роскошный курорт превращается в эстетский и жестокий эксперимент над моралью и телом.", trailer:"https://www.youtube.com/embed/PVnIMvVEkrA?si=GsybuCGEorzNarc7"}
 ];
 
 
@@ -158,14 +158,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   updateSavedList();
-
-  // modal / trailer
-  function openTrailer(item){
-    modalContent.innerHTML = `<div style="width:100%;height:100%;max-height:540px"><iframe width="100%" height="100%" src="${item.trailer}" title="Трейлер ${item.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-    modal.setAttribute('aria-hidden','false');
-  }
-  if(modalClose) modalClose.addEventListener('click', ()=> { modal.setAttribute('aria-hidden','true'); modalContent.innerHTML=''; });
-  modal.addEventListener('click',(e)=>{ if(e.target===modal){ modal.setAttribute('aria-hidden','true'); modalContent.innerHTML=''; } });
+// Функции овечаюшье за трейлер
+function openTrailer(item){
+  modalContent.innerHTML = `
+    <div class="video-wrapper">
+      <iframe id="trailer-iframe"
+        src="${item.trailer}"
+        title="Трейлер ${item.title}"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>`;
+  modal.setAttribute('aria-hidden','false');
+}
+function closeModal() {
+  modal.setAttribute('aria-hidden','true');
+  const iframe = modalContent.querySelector('#trailer-iframe');
+  if(iframe) iframe.src = '';
+  modalContent.innerHTML = '';
+}
+// 
+if(modalClose) modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
 
   // keyboard behavior
   document.addEventListener('keydown', (e)=>{

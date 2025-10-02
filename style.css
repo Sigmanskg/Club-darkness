@@ -129,3 +129,42 @@ select,input{font:inherit}
   .panel{position:static;width:100%;box-shadow:none;border-radius:10px}
   .panel.saved{order:2}
 }
+/* Основная модалка: центрирование и тёмный фон */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  z-index: 1000;
+  padding: 20px; /* уменьшите, чтобы видео было больше */
+}
+
+/* Контент модалки — увеличиваем максимум */
+.modal-content {
+  width: 100%;
+  max-width: 1400px; /* увеличить или убрать */
+  height: auto;
+  max-height: 90vh; /* высота окна браузера минус паддинг */
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* Видео-обёртка — растягиваем под контент */
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* можно поставить 21/9 для более широкого */
+  background: black;
+}
+
+/* iframe заполняет весь wrapper */
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
